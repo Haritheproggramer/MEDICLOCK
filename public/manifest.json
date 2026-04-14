@@ -1,0 +1,18 @@
+{
+  "name": "MEDICLOCK",
+  "short_name": "MEDICLOCK",
+  "description": "Never Miss a Dose Again – Smart Medication Reminder System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF6B35",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/pill.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
