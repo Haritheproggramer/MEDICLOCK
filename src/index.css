@@ -673,7 +673,7 @@ h3 { font-size: 1.125rem; }
 .fab {
   position: fixed;
   bottom: calc(var(--bottom-nav-height) + var(--space-md) + env(safe-area-inset-bottom, 0px));
-  right: calc(var(--side-panel-width) + var(--space-md));
+  right: var(--space-md);
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -1507,4 +1507,389 @@ h3 { font-size: 1.125rem; }
   .app-main { padding: var(--space-lg) var(--space-xl); }
   .modal { max-width: 480px; margin: 0 auto; border-radius: var(--radius-xl); }
   .modal-overlay { align-items: center; }
+}
+
+/* ---------- Adaptive App Shell ---------- */
+.app-content-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-layout {
+  flex-direction: row;
+  background:
+    radial-gradient(circle at 5% 12%, rgba(255, 107, 53, 0.12), transparent 24%),
+    linear-gradient(160deg, var(--bg-secondary), var(--bg));
+}
+
+.desktop-sidebar {
+  width: 248px;
+  min-width: 248px;
+  border-right: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+[data-theme="dark"] .desktop-sidebar {
+  background: rgba(26, 29, 39, 0.88);
+}
+
+.desktop-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.desktop-sidebar-brand img {
+  width: 38px;
+  height: 38px;
+}
+
+.desktop-sidebar-title {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+}
+
+.desktop-sidebar-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.desktop-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desktop-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.desktop-nav-link:hover {
+  color: var(--primary);
+  background: var(--surface);
+  border-color: var(--border-light);
+  transform: translateX(2px);
+}
+
+.desktop-nav-link.active {
+  color: var(--primary);
+  background: linear-gradient(120deg, var(--primary-light), rgba(255, 107, 53, 0.09));
+  border-color: rgba(255, 107, 53, 0.28);
+}
+
+.desktop-nav-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+}
+
+.desktop-layout .app-main {
+  padding: 28px;
+  padding-bottom: 28px;
+}
+
+.desktop-layout .app-main > * {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.desktop-layout .app-header {
+  background: rgba(255, 255, 255, 0.74);
+}
+
+[data-theme="dark"] .desktop-layout .app-header {
+  background: rgba(26, 29, 39, 0.74);
+}
+
+/* ---------- Mobile Quick Sheet ---------- */
+.nav-item-center {
+  justify-content: center;
+}
+
+.nav-plus-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, var(--primary), var(--primary-hover));
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 500;
+  margin-top: -22px;
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.38);
+  transition: transform var(--transition-fast);
+}
+
+.nav-item-center.active .nav-plus-btn {
+  transform: rotate(45deg);
+}
+
+.quick-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(9, 11, 17, 0.35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn var(--transition-fast) ease;
+}
+
+.quick-sheet {
+  width: 100%;
+  border-radius: 22px 22px 0 0;
+  background: var(--surface);
+  padding: 14px 16px 22px;
+  animation: slideUp var(--transition-slow) ease;
+}
+
+.quick-sheet h3 {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.quick-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: var(--bg-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.quick-action-btn:hover {
+  border-color: rgba(255, 107, 53, 0.35);
+  background: var(--primary-light);
+}
+
+.quick-action-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+/* ---------- Chatbot Launcher ---------- */
+.chatbot-launcher {
+  position: fixed;
+  right: var(--space-md);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff7f50, #ff6b35);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.35);
+  z-index: 95;
+  transition: transform var(--transition-fast);
+}
+
+.chatbot-launcher.mobile {
+  bottom: calc(var(--bottom-nav-height) + 76px + env(safe-area-inset-bottom, 0px));
+}
+
+.chatbot-launcher.desktop {
+  bottom: 22px;
+}
+
+.chatbot-launcher:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.chatbot-launcher-icon {
+  font-size: 1.2rem;
+}
+
+/* ---------- Medicine Info ---------- */
+.medicine-info-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.medicine-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.medicine-info-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.medicine-info-card h3 {
+  margin-bottom: 8px;
+}
+
+.medicine-info-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.scan-notice {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--success-light);
+  color: var(--success);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Chatbot Page ---------- */
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, var(--surface), var(--bg-secondary));
+  padding: 12px;
+}
+
+.chat-messages {
+  min-height: 320px;
+  max-height: 52dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+
+.chat-bubble {
+  max-width: 82%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.chat-bubble.user {
+  margin-left: auto;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.bot {
+  margin-right: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-quick-prompts {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chat-prompt {
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.chat-prompt:hover {
+  color: var(--primary);
+  border-color: rgba(255, 107, 53, 0.35);
+}
+
+.chat-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+/* ---------- Breakpoints ---------- */
+@media (max-width: 767px) {
+  .desktop-sidebar {
+    display: none;
+  }
+
+  .mobile-layout .app-main {
+    padding-bottom: calc(var(--bottom-nav-height) + 20px);
+  }
+
+  .mobile-layout .fab {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none;
+  }
+
+  .quick-sheet-overlay {
+    display: none;
+  }
+
+  .medicine-info-toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .medicine-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fab {
+    bottom: 22px;
+    right: 26px;
+  }
 }

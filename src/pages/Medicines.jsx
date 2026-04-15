@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import MedicineCard from '../components/MedicineCard';
 import AddMedicineModal from '../components/AddMedicineModal';
 import { useMedicines } from '../hooks/useMedicines';
@@ -7,12 +8,25 @@ import { predictRefill, getRefillUrgency } from '../utils/refillPredictor';
 import { getNextDoseInfo } from '../utils/alarmScheduler';
 
 const Medicines = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const { medicines, addMedicine, deleteMedicine, updateMedicine, addTimeSlot } = useMedicines();
   const { logDose, getTodayHistory, refresh: refreshHistory } = useHistory();
   const [showAddModal, setShowAddModal] = useState(false);
   const [editMedicine, setEditMedicine] = useState(null);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all'); // all, active, refill
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('action') === 'add') {
+      setEditMedicine(null);
+      setShowAddModal(true);
+      params.delete('action');
+      const nextSearch = params.toString();
+      navigate(`${location.pathname}${nextSearch ? `?${nextSearch}` : ''}`, { replace: true });
+    }
+  }, [location.pathname, location.search, navigate]);
 
   const todayHistory = getTodayHistory();
 

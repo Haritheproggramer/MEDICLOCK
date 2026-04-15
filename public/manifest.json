@@ -1,7 +1,7 @@
 {
-  "name": "MEDICLOCK",
+  "name": "MEDICLOCK | Smart Medication Reminder",
   "short_name": "MEDICLOCK",
-  "description": "Never Miss a Dose Again – Smart Medication Reminder System",
+  "description": "Smart medication reminders, dose tracking, and language support.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

@@ -1,7 +1,10 @@
 import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { localDB } from '../firebase';
 
 const Prescriptions = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [prescriptions, setPrescriptions] = useState([]);
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState({ doctorName: '', notes: '', imageUrl: null });
@@ -9,6 +12,16 @@ const Prescriptions = () => {
   useEffect(() => {
     setPrescriptions(localDB.getPrescriptions());
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('action') === 'add') {
+      setShowAdd(true);
+      params.delete('action');
+      const nextSearch = params.toString();
+      navigate(`${location.pathname}${nextSearch ? `?${nextSearch}` : ''}`, { replace: true });
+    }
+  }, [location.pathname, location.search, navigate]);
 
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
